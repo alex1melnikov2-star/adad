@@ -28,10 +28,12 @@ public class HolidayGuiOverlay {
 
     public void initSnowflakes(int width, int height) {
         snowflakes.clear();
+        int safeWidth = Math.max(width, 100);
+        int safeHeight = Math.max(height, 100);
         for (int i = 0; i < 65; i++) {
             Snowflake flake = new Snowflake();
-            flake.x = random.nextFloat() * width;
-            flake.y = random.nextFloat() * height;
+            flake.x = random.nextFloat() * safeWidth;
+            flake.y = random.nextFloat() * safeHeight;
             flake.speed = 0.6f + random.nextFloat() * 1.4f;
             flake.swayOffset = random.nextFloat() * 6.28f;
             flake.swaySpeed = 0.02f + random.nextFloat() * 0.03f;
@@ -41,6 +43,11 @@ public class HolidayGuiOverlay {
     }
 
     public void render(DrawContext context, int width, int height) {
+        if (context == null || width <= 0 || height <= 0) return;
+        if (snowflakes.isEmpty()) {
+            initSnowflakes(width, height);
+        }
+
         long time = System.currentTimeMillis();
 
         for (Snowflake flake : snowflakes) {
@@ -74,8 +81,10 @@ public class HolidayGuiOverlay {
         }
 
         MinecraftClient client = MinecraftClient.getInstance();
-        Text greeting = Text.literal("❄ С Новым Годом! ❄");
-        int textWidth = client.textRenderer.getWidth(greeting);
-        context.drawTextWithShadow(client.textRenderer, greeting, (width - textWidth) / 2, 18, 0xFF88E5FF);
+        if (client != null && client.textRenderer != null) {
+            Text greeting = Text.literal("❄ С Новым Годом! ❄");
+            int textWidth = client.textRenderer.getWidth(greeting);
+            context.drawText(client.textRenderer, greeting, (width - textWidth) / 2, 18, 0xFF88E5FF, true);
+        }
     }
 }
