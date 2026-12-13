@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "wintervisuals",
+  "version": "${version}",
+  "name": "Winter Visuals",
+  "description": "Visual falling snow around the player and holiday inventory UI overlay.",
+  "authors": ["alex1melnikov2-star"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.example.wintervisuals.WinterVisualsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
