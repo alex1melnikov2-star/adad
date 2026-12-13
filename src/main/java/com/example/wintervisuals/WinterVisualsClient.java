@@ -26,7 +26,7 @@ public class WinterVisualsClient implements ClientModInitializer {
                 double vy = -0.08 - random.nextDouble() * 0.05;
                 double vz = (random.nextDouble() - 0.5) * 0.05;
 
-                client.world.addParticle(ParticleTypes.SNOWFLAKE, x, y, z, vx, vy, vz);
+                client.world.addParticleClient(ParticleTypes.SNOWFLAKE, x, y, z, vx, vy, vz);
             }
         });
 
